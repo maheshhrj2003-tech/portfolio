@@ -4,6 +4,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Mahesh Veerlapalli — Frontend Developer</title>
+<script>
+(function(){
+  var saved = localStorage.getItem('theme');
+  var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
 <style>
   :root {
@@ -17,21 +24,45 @@
     --accent2: #4fd1c5;
     --accent3: #f6a623;
     --grad: linear-gradient(135deg, #7c6af7 0%, #4fd1c5 100%);
+    --nav-bg: rgba(10,10,15,0.85);
+    --surface: rgba(255,255,255,0.05);
+    --surface-hover: rgba(255,255,255,0.04);
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f6fb;
+    --bg2: #ffffff;
+    --card: #ffffff;
+    --border: rgba(10,10,15,0.09);
+    --text: #0a0a0f;
+    --muted: #67667a;
+    --nav-bg: rgba(247,246,251,0.85);
+    --surface: rgba(10,10,15,0.045);
+    --surface-hover: rgba(10,10,15,0.035);
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; transition: background-color .3s ease, color .3s ease; }
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
     padding: 1.2rem 4rem;
-    background: rgba(10,10,15,0.85); backdrop-filter: blur(20px);
+    background: var(--nav-bg); backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
+    transition: background-color .3s ease, border-color .3s ease;
   }
   .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-right { display: flex; align-items: center; gap: 2.5rem; }
   .nav-links { display: flex; gap: 2.5rem; list-style: none; }
   .nav-links a { text-decoration: none; color: var(--muted); font-size: .9rem; letter-spacing: .5px; transition: color .2s; }
   .nav-links a:hover { color: var(--text); }
+  .theme-toggle {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: none; border: 1px solid var(--border); color: var(--text);
+    cursor: pointer; font-size: 1rem; line-height: 1;
+    transition: border-color .2s, background .2s, color .2s;
+  }
+  .theme-toggle:hover { border-color: var(--accent); background: rgba(124,106,247,0.08); }
   #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 4rem 4rem; position: relative; }
   .hero-glow { position: absolute; top: 10%; left: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%); pointer-events: none; }
   .hero-glow2 { position: absolute; bottom: 5%; right: -5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(79,209,197,0.1) 0%, transparent 70%); pointer-events: none; }
@@ -67,7 +98,7 @@
   .skill-cat-icon { font-size: 1.8rem; margin-bottom: 1rem; }
   .skill-cat-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 1.2rem; }
   .skill-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 100px; padding: .3rem .85rem; font-size: .78rem; color: var(--muted); transition: background .2s, color .2s, border-color .2s; }
+  .pill { background: var(--surface); border: 1px solid var(--border); border-radius: 100px; padding: .3rem .85rem; font-size: .78rem; color: var(--muted); transition: background .2s, color .2s, border-color .2s; }
   .pill:hover { background: rgba(124,106,247,0.12); color: var(--accent); border-color: rgba(124,106,247,0.3); }
   #projects { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
   .projects-tabs { display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
@@ -85,7 +116,7 @@
   .project-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem; margin-bottom: .6rem; }
   .project-desc { color: var(--muted); font-size: .9rem; line-height: 1.65; flex: 1; font-weight: 300; }
   .project-tech { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
-  .tech-tag { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .6rem; font-size: .72rem; color: var(--muted); }
+  .tech-tag { background: var(--surface-hover); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .6rem; font-size: .72rem; color: var(--muted); }
   .project-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.2rem; color: var(--accent); text-decoration: none; font-size: .85rem; font-weight: 500; transition: gap .2s; }
   .project-link:hover { gap: .7rem; }
   #contact { text-align: center; }
@@ -99,6 +130,9 @@
   .footer-grad { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
   .fade-up { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
   .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .stat-card, .skill-category, .project-card, .contact-link, .tab-btn, .pill, .tech-tag, .email-badge, footer, #about, #projects {
+    transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+  }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; } .nav-links { display: none; }
     #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
@@ -111,12 +145,19 @@
 
 <nav>
   <div class="nav-logo">MV</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <!--
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light/dark theme">
+      <span id="themeIcon">&#9728;</span>
+    </button>
+    -->
+  </div>
 </nav>
 
 <section id="hero">
@@ -144,7 +185,7 @@
       <p>When I'm not coding, I'm exploring new frameworks, contributing to client projects at <strong>SP Associates</strong>, and turning complex problems into simple, beautiful interfaces.</p>
     </div>
     <div class="about-stats">
-      <div class="stat-card"><div class="stat-num">9+</div><div class="stat-label">Live projects shipped</div></div>
+      <div class="stat-card"><div class="stat-num">17+</div><div class="stat-label">Live projects shipped</div></div>
       <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Mobile apps built</div></div>
       <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Years of experience</div></div>
       <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Technologies mastered</div></div>
@@ -376,6 +417,58 @@
       </div>
     </div>
 
+    <div class="project-card" data-type="web">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#2b0d1a,#4a1a2d);">&#128092;</div>
+      <div class="project-body">
+        <div class="project-type web">Website</div>
+        <div class="project-name">Perfect Look Collections</div>
+        <p class="project-desc">E-commerce store for premium sarees &mdash; Banarasi, Kanjeevaram, cotton, georgette, and bridal &amp; festive collections, curated with global shipping support.</p>
+        <div class="project-tech">
+          <span class="tech-tag">E-commerce</span><span class="tech-tag">Fashion &amp; Apparel</span><span class="tech-tag">Global Shipping</span>
+        </div>
+        <a href="https://perfectlookcollections.com/" target="_blank" class="project-link">Visit site &rarr;</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-type="web">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#1a0026,#33004d);">&#128090;</div>
+      <div class="project-body">
+        <div class="project-type web">Website</div>
+        <div class="project-name">Sri Durga Exclusive</div>
+        <p class="project-desc">Online storefront for a Hyderabad women's fashion boutique offering designer kurtis, readymade dresses, and ethnic wear &mdash; bringing a trusted local retailer online.</p>
+        <div class="project-tech">
+          <span class="tech-tag">E-commerce</span><span class="tech-tag">Fashion &amp; Apparel</span><span class="tech-tag">Boutique</span>
+        </div>
+        <a href="https://sridurgaexclusive.com/" target="_blank" class="project-link">Visit site &rarr;</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-type="web">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#141414,#2b2b2b);">&#128296;</div>
+      <div class="project-body">
+        <div class="project-type web">Website</div>
+        <div class="project-name">MI Ironworld</div>
+        <p class="project-desc">Corporate site for a Hyderabad custom metal fabrication company &mdash; staircases, railings, gates, and architectural metalwork, with a quote-request system for design-to-installation enquiries.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Corporate</span><span class="tech-tag">Manufacturing</span><span class="tech-tag">Lead Generation</span>
+        </div>
+        <a href="https://miironworld.com/" target="_blank" class="project-link">Visit site &rarr;</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-type="web">
+      <div class="project-thumb" style="background:linear-gradient(135deg,#0d1a0d,#1a331a);">&#127968;</div>
+      <div class="project-body">
+        <div class="project-type web">Website</div>
+        <div class="project-name">Property Deals India</div>
+        <p class="project-desc">Real estate listing site for HMDA &amp; TS RERA-approved plots and farmland across Hyderabad's eastern corridor, with investment advisory and loan-assistance enquiry flows.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Real Estate</span><span class="tech-tag">Lead Generation</span><span class="tech-tag">Property Listings</span>
+        </div>
+        <a href="https://propertydealsindia.online/" target="_blank" class="project-link">Visit site &rarr;</a>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -398,6 +491,7 @@
   <span>Frontend Developer &middot; Hyderabad, India</span>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.25/dist/lenis.min.js"></script>
 <script>
   function filterProjects(type, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -410,6 +504,31 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function setThemeIcon(theme) {
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.innerHTML = theme === 'light' ? '&#127769;' : '&#9728;';
+  }
+  setThemeIcon(document.documentElement.getAttribute('data-theme'));
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    setThemeIcon(next);
+  }
+
+  if (typeof Lenis !== 'undefined') {
+    const lenis = new Lenis();
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); lenis.scrollTo(target); }
+      });
+    });
+  }
 </script>
 </body>
 </html>
