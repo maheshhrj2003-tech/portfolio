@@ -61,62 +61,249 @@
     transition: border-color .2s, background .2s, color .2s;
   }
   .theme-toggle:hover { border-color: var(--accent); background: rgba(124,106,247,0.08); }
-  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 4rem 4rem; position: relative; }
+  .nav-cta { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid rgba(124,106,247,0.4); color: var(--text); padding: .55rem 1.4rem; border-radius: 100px; text-decoration: none; font-size: .88rem; font-weight: 500; transition: border-color .2s, background .2s; }
+  .nav-cta:hover { border-color: var(--accent); background: rgba(124,106,247,0.1); }
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 4rem 3rem; position: relative; overflow: hidden; }
   .hero-glow { position: absolute; top: 10%; left: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%); pointer-events: none; }
   .hero-glow2 { position: absolute; bottom: 5%; right: -5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(79,209,197,0.1) 0%, transparent 70%); pointer-events: none; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3rem; align-items: center; }
+  .hero-greet { font-size: 1.4rem; color: var(--muted); font-weight: 400; margin-bottom: .3rem; }
   .hero-tag { display: inline-flex; align-items: center; gap: .5rem; background: rgba(124,106,247,0.1); border: 1px solid rgba(124,106,247,0.25); border-radius: 100px; padding: .35rem 1rem; font-size: .8rem; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.8rem; width: fit-content; }
   .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
-  .hero-name { font-family: 'Syne', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -2px; }
+  .hero-name { font-family: 'Syne', sans-serif; font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 800; line-height: 1.05; letter-spacing: -2px; }
   .hero-name .highlight { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero-bio { margin-top: 1.5rem; max-width: 600px; color: var(--muted); font-size: 1.1rem; line-height: 1.7; font-weight: 300; }
+  .hero-bio { margin-top: 1.5rem; max-width: 560px; color: var(--muted); font-size: 1.1rem; line-height: 1.7; font-weight: 300; }
   .hero-ctas { display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
   .btn-primary { display: inline-flex; align-items: center; gap: .5rem; background: var(--grad); color: #fff; padding: .8rem 2rem; border-radius: 100px; text-decoration: none; font-weight: 500; font-size: .95rem; transition: transform .2s, box-shadow .2s; box-shadow: 0 4px 24px rgba(124,106,247,0.35); }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,106,247,0.5); }
   .btn-outline { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--border); color: var(--text); padding: .8rem 2rem; border-radius: 100px; text-decoration: none; font-weight: 400; font-size: .95rem; transition: border-color .2s, background .2s; }
   .btn-outline:hover { border-color: var(--accent); background: rgba(124,106,247,0.06); }
-  .hero-scroll { margin-top: 5rem; display: flex; align-items: center; gap: .8rem; color: var(--muted); font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; }
-  .scroll-line { width: 40px; height: 1px; background: var(--muted); }
+  .hero-stats { display: flex; gap: 2.2rem; margin-top: 3.5rem; flex-wrap: wrap; }
+  .hero-stat { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .hero-stat-icon { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; border: 1px solid; }
+  .hero-stat:nth-child(1) .hero-stat-icon { color: var(--accent); border-color: rgba(124,106,247,0.4); background: rgba(124,106,247,0.08); }
+  .hero-stat:nth-child(2) .hero-stat-icon { color: var(--accent2); border-color: rgba(79,209,197,0.4); background: rgba(79,209,197,0.08); }
+  .hero-stat:nth-child(3) .hero-stat-icon { color: var(--accent3); border-color: rgba(246,166,35,0.4); background: rgba(246,166,35,0.08); }
+  .hero-stat:nth-child(4) .hero-stat-icon { color: #f76ac0; border-color: rgba(247,106,192,0.4); background: rgba(247,106,192,0.08); }
+  .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; }
+  .hero-stat-label { color: var(--muted); font-size: .82rem; }
+  .hero-right { position: relative; display: flex; align-items: center; justify-content: center; min-height: 420px; }
+  .hero-laptop { width: 100%; max-width: 620px; -webkit-mask-image: radial-gradient(ellipse 68% 62% at center, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 68% 62% at center, #000 62%, transparent 100%); }
+  .hero-phone { position: absolute; width: 34%; right: 2%; bottom: -4%; z-index: 2; -webkit-mask-image: radial-gradient(ellipse 62% 58% at center, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 62% 58% at center, #000 60%, transparent 100%); }
+  .hero-scroll { margin-top: 4.5rem; display: flex; flex-direction: column; align-items: center; gap: .8rem; color: var(--muted); font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; align-self: center; }
+  .scroll-mouse { width: 22px; height: 34px; border: 1px solid var(--muted); border-radius: 12px; display: flex; justify-content: center; padding-top: 6px; }
+  .scroll-mouse::before { content: ''; width: 3px; height: 6px; border-radius: 2px; background: var(--muted); animation: scrollDot 1.6s infinite; }
+  @keyframes scrollDot { 0% { opacity: 1; transform: translateY(0); } 70% { opacity: 0; transform: translateY(8px); } 100% { opacity: 0; transform: translateY(0); } }
   section { padding: 7rem 4rem; position: relative; }
   .section-label { font-size: .75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
   .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -1px; line-height: 1.15; margin-bottom: 3rem; }
   .section-title span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  #about { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  #about { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  .about-photo-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: brightness(.72) saturate(.85); z-index: 0; }
+  .about-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--bg2) 0%, var(--bg2) 20%, rgba(17,17,24,0.88) 38%, rgba(17,17,24,0.5) 58%, rgba(17,17,24,0.22) 78%, rgba(17,17,24,0.08) 100%); pointer-events: none; }
+  .about-grid { display: grid; grid-template-columns: 1fr .92fr; gap: 4.5rem; align-items: start; position: relative; z-index: 2; }
+  .about-badge { display: inline-flex; align-items: center; gap: .6rem; background: rgba(124,106,247,0.08); border: 1px solid rgba(124,106,247,0.3); border-radius: 100px; padding: .35rem 1.1rem .35rem .4rem; font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text); margin-bottom: 1.6rem; font-weight: 500; }
+  .about-badge-icon { width: 22px; height: 22px; border-radius: 50%; background: var(--grad); display: flex; align-items: center; justify-content: center; font-size: .7rem; }
+  .about-title { margin-bottom: 0; }
+  .about-title .grad-purple { background: linear-gradient(135deg,#a78bfa,#7c6af7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .about-title .grad-cyan { background: linear-gradient(135deg,#4fd1c5,#38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .about-underline { width: 70px; height: 4px; border-radius: 4px; background: linear-gradient(90deg,#f76ac0,#4fd1c5); margin: 0 0 2rem; }
   .about-text p { color: var(--muted); line-height: 1.85; font-size: 1.05rem; margin-bottom: 1.2rem; font-weight: 300; }
-  .about-text p strong { color: var(--text); font-weight: 500; }
-  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; transition: border-color .2s; }
-  .stat-card:hover { border-color: rgba(124,106,247,0.3); }
-  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .stat-label { color: var(--muted); font-size: .85rem; margin-top: .3rem; }
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
-  .skill-category { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; transition: transform .2s, border-color .2s; }
-  .skill-category:hover { transform: translateY(-4px); border-color: rgba(124,106,247,0.3); }
-  .skill-cat-icon { font-size: 1.8rem; margin-bottom: 1rem; }
-  .skill-cat-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 1.2rem; }
-  .skill-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .pill { background: var(--surface); border: 1px solid var(--border); border-radius: 100px; padding: .3rem .85rem; font-size: .78rem; color: var(--muted); transition: background .2s, color .2s, border-color .2s; }
-  .pill:hover { background: rgba(124,106,247,0.12); color: var(--accent); border-color: rgba(124,106,247,0.3); }
+  .about-text p strong { font-weight: 600; }
+  .tx-frontend { color: #8ab4ff; }
+  .tx-react { color: #61dafb; }
+  .tx-rn { color: #a78bfa; }
+  .tx-flutter { color: #4fd1c5; }
+  .tx-vue { color: #42b883; }
+  .tx-angular { color: #ff5c5c; }
+  .tx-tailwind { color: #38bdf8; }
+  .tx-sp { color: #4fd1c5; }
+  .about-ctas { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+  .btn-icon-circle { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.25); display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; }
+  .btn-icon-circle-outline { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; }
+  .about-visual { position: relative; z-index: 2; min-height: 560px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .about-tech-float { position: absolute; top: 0; right: 0; background: rgba(10,10,20,0.72); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: .75rem .9rem; display: flex; flex-direction: column; gap: .45rem; }
+  .tech-float-item { display: flex; align-items: center; gap: .5rem; font-size: .72rem; color: #e8e7f0; white-space: nowrap; }
+  .tech-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .tech-dot.react { background: #61dafb; } .tech-dot.rn { background: #a78bfa; } .tech-dot.flutter { background: #4fd1c5; } .tech-dot.angular { background: #ff5c5c; } .tech-dot.tailwind { background: #38bdf8; }
+  .about-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .about-stat-card { border-radius: 16px; padding: 1.1rem 1.2rem; position: relative; border: 1px solid; backdrop-filter: blur(6px); transition: transform .2s; }
+  .about-stat-card:hover { transform: translateY(-3px); }
+  .about-stat-card.purple { background: rgba(124,106,247,0.16); border-color: rgba(124,106,247,0.35); }
+  .about-stat-card.blue { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.35); }
+  .about-stat-card.teal { background: rgba(79,209,197,0.16); border-color: rgba(79,209,197,0.35); }
+  .about-stat-card.orange { background: rgba(246,166,35,0.16); border-color: rgba(246,166,35,0.35); }
+  .about-stat-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; margin-bottom: .7rem; }
+  .about-stat-card.purple .about-stat-icon { background: rgba(124,106,247,0.28); color: #a78bfa; }
+  .about-stat-card.blue .about-stat-icon { background: rgba(56,189,248,0.28); color: #38bdf8; }
+  .about-stat-card.teal .about-stat-icon { background: rgba(79,209,197,0.28); color: #4fd1c5; }
+  .about-stat-card.orange .about-stat-icon { background: rgba(246,166,35,0.28); color: #f6a623; }
+  .about-stat-num { font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 800; }
+  .about-stat-label { color: var(--muted); font-size: .78rem; margin-top: .2rem; padding-right: 1.6rem; }
+  .about-stat-arrow { position: absolute; bottom: 1rem; right: 1rem; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--muted); }
+  .skills-label { display: inline-flex; align-items: center; gap: .6rem; }
+  .label-diamond { font-size: .7rem; }
+  .label-dash { width: 50px; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); }
+  .skills-title { margin-bottom: .7rem; }
+  .section-subtitle { color: var(--muted); font-size: 1.05rem; font-weight: 300; margin-bottom: 3rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .skill-category { position: relative; background: linear-gradient(165deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02) 45%, rgba(255,255,255,0.03)); border: 2px solid; border-radius: 32px; padding: 2rem 1.6rem 0; overflow: hidden; display: flex; flex-direction: column; min-height: 400px; max-width: 340px; margin: 0 auto; transition: transform .25s, box-shadow .25s; }
+  .skill-category::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 45%; background: linear-gradient(180deg, rgba(255,255,255,0.09), transparent); pointer-events: none; }
+  .skill-category:hover { transform: translateY(-6px); }
+  .skill-category.purple { border-color: rgba(124,106,247,0.6); box-shadow: 0 0 55px rgba(124,106,247,0.3), inset 0 0 40px rgba(124,106,247,0.05); }
+  .skill-category.blue { border-color: rgba(56,189,248,0.6); box-shadow: 0 0 55px rgba(56,189,248,0.3), inset 0 0 40px rgba(56,189,248,0.05); }
+  .skill-category.orange { border-color: rgba(246,166,35,0.6); box-shadow: 0 0 55px rgba(246,166,35,0.3), inset 0 0 40px rgba(246,166,35,0.05); }
+  .skill-category.teal { border-color: rgba(79,209,197,0.6); box-shadow: 0 0 55px rgba(79,209,197,0.3), inset 0 0 40px rgba(79,209,197,0.05); }
+  .skill-cat-icon { position: relative; z-index: 1; width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1.4rem; flex-shrink: 0; }
+  .skill-category.purple .skill-cat-icon { background: radial-gradient(circle at 30% 30%, #a78bfa, #6d4fe0); box-shadow: 0 0 28px rgba(124,106,247,0.55); }
+  .skill-category.blue .skill-cat-icon { background: radial-gradient(circle at 30% 30%, #7dd3fc, #0ea5e9); box-shadow: 0 0 28px rgba(56,189,248,0.55); }
+  .skill-category.orange .skill-cat-icon { background: radial-gradient(circle at 30% 30%, #fbbf24, #d97706); box-shadow: 0 0 28px rgba(246,166,35,0.55); }
+  .skill-category.teal .skill-cat-icon { background: radial-gradient(circle at 30% 30%, #5eead4, #14b8a6); box-shadow: 0 0 28px rgba(79,209,197,0.55); }
+  .skill-cat-title { position: relative; z-index: 1; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; margin-bottom: .6rem; }
+  .skill-cat-underline { position: relative; z-index: 1; width: 34px; height: 3px; border-radius: 3px; margin-bottom: 1.3rem; }
+  .skill-category.purple .skill-cat-underline { background: #a78bfa; }
+  .skill-category.blue .skill-cat-underline { background: #38bdf8; }
+  .skill-category.orange .skill-cat-underline { background: #f6a623; }
+  .skill-category.teal .skill-cat-underline { background: #4fd1c5; }
+  .skill-pills { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 100px; padding: .35rem .95rem; font-size: .8rem; color: #e5e4ee; transition: background .2s, color .2s, border-color .2s; }
+  .pill:hover { background: rgba(124,106,247,0.15); color: #fff; border-color: rgba(124,106,247,0.4); }
+  .skill-cat-art { flex: 1; position: relative; min-height: 150px; margin: 0 -1.6rem 0; overflow: hidden; }
+  .skill-cat-art img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+  .skill-cat-art::after { content: ''; position: absolute; z-index: 2; left: 50%; bottom: 8%; width: 75%; height: 40px; transform: translateX(-50%); border-radius: 50%; filter: blur(16px); mix-blend-mode: screen; pointer-events: none; }
+  .skill-category.purple .skill-cat-art::after { background: rgba(124,106,247,0.85); }
+  .skill-category.blue .skill-cat-art::after { background: rgba(56,189,248,0.85); }
+  .skill-category.orange .skill-cat-art::after { background: rgba(246,166,35,0.85); }
+  .skill-category.teal .skill-cat-art::after { background: rgba(79,209,197,0.85); }
   #projects { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .projects-tabs { display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
-  .tab-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: .5rem 1.3rem; border-radius: 100px; font-size: .85rem; cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif; }
-  .tab-btn.active, .tab-btn:hover { background: rgba(124,106,247,0.12); border-color: rgba(124,106,247,0.4); color: var(--accent); }
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
-  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; transition: transform .25s, border-color .25s; display: flex; flex-direction: column; }
-  .project-card:hover { transform: translateY(-6px); border-color: rgba(124,106,247,0.35); }
-  .project-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; position: relative; overflow: hidden; }
-  .project-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, var(--card)); }
-  .project-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
-  .project-type { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: .6rem; }
-  .project-type.web { color: var(--accent); }
-  .project-type.mobile { color: var(--accent2); }
-  .project-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem; margin-bottom: .6rem; }
-  .project-desc { color: var(--muted); font-size: .9rem; line-height: 1.65; flex: 1; font-weight: 300; }
-  .project-tech { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+  .proj-sub { margin-bottom: 2rem; max-width: 620px; }
+  .projects-tabs { display: flex; gap: .7rem; margin-bottom: 3.5rem; flex-wrap: wrap; }
+  .tab-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: .55rem 1.2rem; border-radius: 100px; font-size: .85rem; cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif; display: inline-flex; align-items: center; gap: .5rem; }
+  .tab-btn em { font-style: normal; font-size: .7rem; background: var(--surface); border-radius: 100px; padding: .08rem .5rem; }
+  .tab-btn.active, .tab-btn:hover { background: rgba(124,106,247,0.12); border-color: rgba(124,106,247,0.4); color: var(--text); }
+  .tab-btn.active em { background: var(--accent); color: #fff; }
+
+  .status { display: inline-flex; align-items: center; gap: .45rem; font-size: .68rem; font-weight: 500; letter-spacing: .4px; padding: .28rem .7rem; border-radius: 100px; background: rgba(0,0,0,.45); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.14); color: #fff; white-space: nowrap; }
+  .status i { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; }
+  .status.live i { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: pulse 2s infinite; }
+  .status.web i { background: #38bdf8; }
+  .status.dev i { background: #f6a623; animation: pulse 1.6s infinite; }
+
+  .feat-list { display: flex; flex-direction: column; gap: 5rem; margin-bottom: 6rem; }
+  .feat { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; }
+  .feat.is-hidden { display: none; }
+  .feat.rev .feat-visual { order: 2; }
+  .feat-visual { position: relative; height: 440px; border-radius: 28px; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.01)); border: 1px solid var(--border); overflow: hidden; }
+  .feat-glow { position: absolute; width: 70%; height: 70%; border-radius: 50%; background: radial-gradient(circle, var(--c1), transparent 70%); opacity: .35; filter: blur(50px); }
+  .feat-visual::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(circle at center, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 75%); }
+  .phone { position: relative; width: 210px; height: 400px; border-radius: 36px; background: #0b0b10; padding: 9px; box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 0 2px #2a2a35, 0 0 60px color-mix(in srgb, var(--c1) 35%, transparent); transform: rotate(-4deg); transition: transform .4s; }
+  .feat:hover .phone { transform: rotate(0) translateY(-6px); }
+  .phone-notch { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 64px; height: 18px; background: #0b0b10; border-radius: 12px; z-index: 3; }
+  .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 28px; padding: 2.2rem .9rem .9rem; overflow: hidden; display: flex; flex-direction: column; gap: .6rem; }
+  .ps-head { display: flex; justify-content: space-between; align-items: center; }
+  .ps-head b { width: 60px; height: 9px; border-radius: 6px; background: rgba(255,255,255,.85); }
+  .ps-head em { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.35); }
+  .ps-hero { height: 100px; border-radius: 16px; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.3); }
+  .ps-row { display: flex; align-items: center; gap: .55rem; background: rgba(255,255,255,.16); border-radius: 12px; padding: .5rem; }
+  .ps-row i { width: 28px; height: 28px; border-radius: 9px; background: rgba(255,255,255,.55); flex-shrink: 0; }
+  .ps-row span { height: 8px; flex: 1; border-radius: 5px; background: rgba(255,255,255,.5); }
+  .ps-tab { margin-top: auto; display: flex; justify-content: space-around; background: rgba(0,0,0,.28); border-radius: 16px; padding: .6rem; }
+  .ps-tab u { width: 16px; height: 16px; border-radius: 5px; background: rgba(255,255,255,.55); }
+  .browser { position: relative; width: 78%; max-width: 440px; border-radius: 14px; background: #0f0f16; border: 1px solid rgba(255,255,255,.12); overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 60px color-mix(in srgb, var(--c1) 30%, transparent); transform: perspective(900px) rotateY(-8deg) rotateX(2deg); transition: transform .4s; }
+  .feat:hover .browser { transform: perspective(900px) rotateY(0) translateY(-6px); }
+  .br-bar { display: flex; align-items: center; gap: .35rem; padding: .6rem .8rem; background: #17171f; }
+  .br-bar i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a48; }
+  .br-bar i:nth-child(1) { background: #ff5f57; } .br-bar i:nth-child(2) { background: #febc2e; } .br-bar i:nth-child(3) { background: #28c840; }
+  .br-bar span { margin-left: .6rem; flex: 1; height: 14px; border-radius: 8px; background: #23232e; }
+  .br-body { display: flex; gap: .7rem; padding: .8rem; height: 250px; }
+  .br-side { width: 54px; display: flex; flex-direction: column; gap: .5rem; }
+  .br-side u { height: 10px; border-radius: 5px; background: rgba(255,255,255,.18); }
+  .br-main { flex: 1; display: flex; flex-direction: column; gap: .6rem; }
+  .br-hero { height: 80px; border-radius: 10px; }
+  .br-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: .5rem; }
+  .br-cards i { height: 52px; border-radius: 9px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.08); }
+  .br-lines { display: flex; flex-direction: column; gap: .4rem; }
+  .br-lines u { height: 8px; border-radius: 5px; background: rgba(255,255,255,.12); }
+  .br-lines u:nth-child(2) { width: 80%; } .br-lines u:nth-child(3) { width: 55%; }
+  .chip { position: absolute; z-index: 4; background: rgba(15,15,22,.82); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: .65rem .95rem; display: flex; flex-direction: column; box-shadow: 0 12px 30px rgba(0,0,0,.4); animation: floaty 5s ease-in-out infinite; }
+  .chip b { font-family: 'Syne', sans-serif; font-size: 1.35rem; background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1; }
+  .chip span { font-size: .68rem; color: var(--muted); }
+  .chip1 { top: 10%; right: 6%; } .chip2 { bottom: 9%; left: 6%; animation-delay: -2.5s; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .feat-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .feat-top .status { background: var(--surface); }
+  .feat-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: .9rem; color: var(--accent); letter-spacing: 2px; }
+  .feat-name { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
+  .feat-desc { color: var(--muted); line-height: 1.75; font-weight: 300; font-size: 1.02rem; margin-bottom: 1.2rem; }
+  .feat-pts { list-style: none; display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.4rem; }
+  .feat-pts li { position: relative; padding-left: 1.5rem; font-size: .92rem; }
+  .feat-pts li::before { content: '\2713'; position: absolute; left: 0; color: var(--accent2); font-weight: 700; }
+  .feat-link { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.5rem; padding: .7rem 1.4rem; border-radius: 100px; background: var(--grad); color: #fff; text-decoration: none; font-size: .88rem; font-weight: 500; box-shadow: 0 4px 24px rgba(124,106,247,.35); transition: transform .2s, gap .2s; }
+  .feat-link:hover { transform: translateY(-2px); gap: .9rem; }
+  .project-note { display: inline-block; margin-top: 1.5rem; font-size: .8rem; color: var(--muted); padding: .45rem .9rem; border: 1px dashed var(--border); border-radius: 100px; }
+
+  .more-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .more-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.4rem; }
+  .pcard { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s, border-color .3s, box-shadow .3s; }
+  .pcard::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(380px circle at var(--mx,50%) var(--my,0%), rgba(124,106,247,.14), transparent 60%); }
+  .pcard:hover { transform: translateY(-6px); border-color: rgba(124,106,247,.4); box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+  .pcard:hover::before { opacity: 1; }
+  .pcard-cover { position: relative; height: 130px; background: linear-gradient(135deg, var(--c1), var(--c2)); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .pcard-cover::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(180deg, #000, transparent); -webkit-mask-image: linear-gradient(180deg, #000, transparent); }
+  .pcard-cover::after { content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%; right: -50px; bottom: -90px; background: rgba(255,255,255,.18); }
+  .pcard-mono { position: relative; z-index: 1; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.6rem; color: #fff; letter-spacing: -1px; text-shadow: 0 6px 24px rgba(0,0,0,.35); transition: transform .35s; }
+  .pcard:hover .pcard-mono { transform: scale(1.12); }
+  .pcard-cover .status { position: absolute; top: .8rem; left: .8rem; z-index: 3; }
+  .pcard-kind { position: absolute; top: .8rem; right: .8rem; z-index: 3; font-size: .68rem; color: #fff; background: rgba(0,0,0,.35); backdrop-filter: blur(8px); border-radius: 100px; padding: .28rem .7rem; }
+  .pcard-body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+  .pcard-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; margin-bottom: .55rem; }
+  .pcard-desc { color: var(--muted); font-size: .88rem; line-height: 1.65; font-weight: 300; flex: 1; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .pcard-metric { margin-top: .9rem; font-size: .78rem; color: var(--accent2); font-weight: 500; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
   .tech-tag { background: var(--surface-hover); border: 1px solid var(--border); border-radius: 6px; padding: .2rem .6rem; font-size: .72rem; color: var(--muted); }
-  .project-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1.2rem; color: var(--accent); text-decoration: none; font-size: .85rem; font-weight: 500; transition: gap .2s; }
-  .project-link:hover { gap: .7rem; }
+  .pcard-foot { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .pcard-foot .project-note { margin-top: 0; border: none; padding: 0; }
+  .project-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent); text-decoration: none; font-size: .85rem; font-weight: 500; transition: gap .2s; }
+  .project-link:hover { gap: .8rem; }
+  .project-item.is-hidden { display: none; }
+  .show-more-wrap { text-align: center; margin-top: 3rem; }
+  .show-more { background: none; border: 1px solid rgba(124,106,247,.4); color: var(--text); padding: .8rem 2rem; border-radius: 100px; font-size: .9rem; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; }
+  .show-more:hover { background: rgba(124,106,247,.1); border-color: var(--accent); }
+  .show-more.hidden { display: none; }
+  @media (max-width: 900px) {
+    .feat { grid-template-columns: 1fr; gap: 2rem; }
+    .feat.rev .feat-visual { order: 0; }
+    .feat-visual { height: 380px; }
+    .feat-list { gap: 4rem; }
+  }
+
+  .br-shot { display: block; width: 100%; aspect-ratio: 1366 / 860; object-fit: cover; object-position: top; }
+  .br-bar span { font-size: .6rem; color: #8b8a99; line-height: 14px; padding: 0 .6rem; overflow: hidden; white-space: nowrap; }
+  .pcard-cover.has-shot { height: 170px; background: #0d0d14; }
+  .pcard-cover.has-shot::before, .pcard-cover.has-shot::after { display: none; }
+  .pcard-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s ease; }
+  .pcard:hover .pcard-shot { transform: scale(1.06); }
+  .pcard-cover.has-shot::before { display: block; content: ''; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 45%); mask-image: none; -webkit-mask-image: none; }
+  .pcard-cover { height: 170px; }
+  .mini-phone { position: absolute; z-index: 1; bottom: -26px; left: 50%; transform: translateX(-50%) rotate(-5deg); width: 96px; height: 150px; border-radius: 18px; background: #0b0b10; padding: 4px; box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 0 0 1.5px #2a2a35; transition: transform .35s; }
+  .pcard:hover .mini-phone { transform: translateX(-50%) rotate(0) translateY(-8px); }
+  .mp-screen { width: 100%; height: 100%; border-radius: 14px; background: linear-gradient(160deg, var(--c1), var(--c2)); padding: .5rem; display: flex; flex-direction: column; gap: .3rem; }
+  .mp-screen b { font-family: 'Syne', sans-serif; color: #fff; font-size: .8rem; margin-bottom: .2rem; }
+  .mp-screen u { height: 14px; border-radius: 6px; background: rgba(255,255,255,.32); }
+  .mp-screen u:first-of-type { height: 34px; }
+  .u-hi { color: #fff; font-weight: 700; font-size: .78rem; font-family: 'Syne', sans-serif; }
+  .u-ring { flex-shrink: 0; width: 104px; height: 104px; border-radius: 50%; margin: .2rem auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(0,0,0,.28) 56%, transparent 57%), conic-gradient(#fff 0 68%, rgba(255,255,255,.25) 0); color: #fff; }
+  .u-ring b { font-family: 'Syne', sans-serif; font-size: 1.05rem; line-height: 1; } .u-ring span { font-size: .55rem; opacity: .85; }
+  .u-meal { display: flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.2); border-radius: 12px; padding: .45rem .5rem; color: #fff; }
+  .u-meal i { font-style: normal; width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-size: .8rem; flex-shrink: 0; }
+  .u-meal b { display: block; font-size: .64rem; } .u-meal span { font-size: .55rem; opacity: .85; }
+  .u-map { height: 96px; border-radius: 14px; background: rgba(255,255,255,.2); position: relative; overflow: hidden; background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px); background-size: 18px 18px; }
+  .u-map em { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255,255,255,.3); }
+  .u-map em:nth-child(1) { left: 20%; top: 60%; } .u-map em:nth-child(2) { left: 55%; top: 30%; background: #22c55e; } .u-map em:nth-child(3) { left: 78%; top: 66%; }
+  .u-timer { align-self: center; color: #fff; font-size: .6rem; background: rgba(0,0,0,.3); border-radius: 100px; padding: .2rem .7rem; }
+  .u-btns { display: flex; gap: .4rem; } .u-btns u { flex: 1; text-decoration: none; text-align: center; color: #fff; font-size: .62rem; padding: .45rem 0; border-radius: 10px; background: rgba(0,0,0,.3); } .u-btns u.go { background: #fff; color: #111; font-weight: 700; }
   #contact { text-align: center; }
   .contact-inner { max-width: 600px; margin: 0 auto; }
   .contact-inner p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; }
@@ -128,15 +315,41 @@
   .footer-grad { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
   .fade-up { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
   .fade-up.visible { opacity: 1; transform: translateY(0); }
-  .stat-card, .skill-category, .project-card, .contact-link, .tab-btn, .pill, .tech-tag, .email-badge, footer, #about, #projects {
+  .about-stat-card, .project-card, .contact-link, .tab-btn, .pill, .tech-tag, .email-badge, footer, #about, #projects {
     transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+  }
+  @media (max-width: 1200px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .skill-category { max-width: 400px; }
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-right { margin-top: 3rem; min-height: 340px; }
+    .hero-laptop { max-width: 440px; }
+    .about-scrim { background: linear-gradient(180deg, var(--bg2) 0%, var(--bg2) 38%, rgba(17,17,24,0.85) 55%, rgba(17,17,24,0.55) 72%, rgba(17,17,24,0.3) 100%); }
   }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.5rem; } .nav-links { display: none; }
     #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
     .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .skill-category { min-height: 0; }
+    .about-visual { margin-top: 1rem; min-height: 320px; }
+    .about-photo-bg { object-position: top center; }
+    .about-tech-float { padding: .55rem .65rem; gap: .3rem; }
+    .tech-float-item { font-size: .64rem; }
+    .hero-stats { gap: 1.4rem; }
     footer { flex-direction: column; gap: .5rem; text-align: center; }
   }
+
+  #experience { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .exp-list { border-left: 2px solid rgba(139,92,246,.4); margin-top: 2rem; padding-left: 1.5rem; }
+  .exp-item { position: relative; margin-bottom: 2rem; }
+  .exp-item::before { content: ""; position: absolute; left: -1.95rem; top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: #8b5cf6; }
+  .exp-date { font-size: .8rem; opacity: .7; }
+  .exp-role { font-size: 1.15rem; font-weight: 700; }
+  .exp-company { opacity: .85; margin-bottom: .4rem; }
+  .exp-item ul { margin: .4rem 0 0 1.1rem; font-size: .92rem; line-height: 1.6; opacity: .85; }
 </style>
 </head>
 <body>
@@ -147,9 +360,11 @@
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <a href="#contact" class="nav-cta">Let's Talk &#128172;</a>
     <!--
     <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light/dark theme">
       <span id="themeIcon">&#9728;</span>
@@ -161,336 +376,589 @@
 <section id="hero">
   <div class="hero-glow"></div>
   <div class="hero-glow2"></div>
-  <div class="hero-tag">Available for work &middot; Hyderabad, India</div>
-  <h1 class="hero-name">Mahesh<br/><span class="highlight">Veerlapalli</span></h1>
-  <p class="hero-bio">Mobile &amp; Web Engineer specialising in React Native and real-time, AI-driven applications &mdash; building scalable, user-focused solutions that live at the intersection of craft and performance.</p>
-  <div class="hero-ctas">
-    <a href="#projects" class="btn-primary">View My Work &rarr;</a>
-    <a href="#contact" class="btn-outline">Get in Touch</a>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">Available for work &middot; Hyderabad, India</div>
+      <p class="hero-greet">Hello, I'm</p>
+      <h1 class="hero-name">Mahesh<br/><span class="highlight">Veerlapalli</span></h1>
+      <p class="hero-bio">Web &amp; Mobile Developer building React Native, React.js and TypeScript apps for Android &amp; iOS &mdash; 9+ apps shipped, including Poshana with 50K+ Google Play downloads, plus AI voice apps and CI/CD automation.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View My Work &rarr;</a>
+        <a href="assets/Mahesh_Veerlapalli_Resume.pdf" download class="btn-outline">&#11015; Download Resume</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-icon">&#128640;</div><div class="hero-stat-num">15+</div><div class="hero-stat-label">Websites Delivered</div></div>
+        <div class="hero-stat"><div class="hero-stat-icon">&#128241;</div><div class="hero-stat-num">9+</div><div class="hero-stat-label">Mobile Apps Built</div></div>
+        <div class="hero-stat"><div class="hero-stat-icon">&#9203;</div><div class="hero-stat-num">2.4</div><div class="hero-stat-label">Years Experience</div></div>
+        <div class="hero-stat"><div class="hero-stat-icon">&#11088;</div><div class="hero-stat-num">50K+</div><div class="hero-stat-label">Play Store Downloads</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="assets/hero-laptop.png" class="hero-laptop" alt="Dashboard app shown on laptop"/>
+      <img src="assets/hero-phone.png" class="hero-phone" alt="Dashboard app shown on phone"/>
+    </div>
   </div>
-  <div class="hero-scroll"><span class="scroll-line"></span> Scroll to explore</div>
+  <div class="hero-scroll"><span class="scroll-mouse"></span> Scroll to explore</div>
 </section>
 
 <section id="about">
-  <div class="fade-up">
-    <p class="section-label">About Me</p>
-    <h2 class="section-title">Building digital<br/><span>experiences that matter</span></h2>
-  </div>
+  <img src="assets/about-photo.jpg" class="about-photo-bg" alt="" aria-hidden="true"/>
+  <div class="about-scrim"></div>
   <div class="about-grid fade-up">
     <div class="about-text">
-      <p>I'm a <strong>Frontend Developer</strong> based in Hyderabad with 1&ndash;3 years of hands-on experience delivering production-ready web and mobile applications across diverse industries &mdash; from food-tech and e-commerce to B2B fintech and AI-driven platforms.</p>
-      <p>My stack spans <strong>React, React Native, Flutter, Vue, Angular</strong>, and <strong>Tailwind CSS</strong>. I care deeply about performance, clean architecture, and pixel-perfect UI that users actually enjoy using.</p>
-      <p>When I'm not coding, I'm exploring new frameworks, contributing to client projects at <strong>SP Associates</strong>, and turning complex problems into simple, beautiful interfaces.</p>
+      <p class="about-badge"><span class="about-badge-icon">&#128100;</span> About Me</p>
+      <h2 class="section-title about-title">Building digital<br/><span class="grad-purple">experiences</span> that <span class="grad-cyan">matter</span></h2>
+      <div class="about-underline"></div>
+      <p>I'm a <strong class="tx-frontend">Full Stack Mobile &amp; Web Developer</strong> based in Hyderabad with 2.4 years of experience building web, mobile and AI-powered applications for Indian and international clients. I've delivered 9+ mobile apps, 15+ websites and an AI voice-calling sales CRM, including Poshana with 50K+ downloads on Google Play.</p>
+      <p>My stack spans <strong class="tx-react">React.js</strong>, <strong class="tx-rn">React Native (Expo)</strong>, <strong class="tx-angular">TypeScript</strong>, Redux, Firebase and WebSockets, with Node.js/PHP backends and GitHub Actions + EAS CI/CD. I care about clean architecture, performance and UI that users enjoy.</p>
+      <p>Currently at <strong class="tx-sp">SP Associates</strong>, I lead development activities and mentor junior developers through code reviews.</p>
+      <div class="about-ctas">
+        <a href="#contact" class="btn-primary"><span class="btn-icon-circle">&rarr;</span> Let's Build Together</a>
+        <a href="assets/Mahesh_Veerlapalli_Resume.pdf" download class="btn-outline"><span class="btn-icon-circle-outline">&#11015;</span> Download Resume</a>
+      </div>
     </div>
-    <div class="about-stats">
-      <div class="stat-card"><div class="stat-num">18+</div><div class="stat-label">Live projects shipped</div></div>
-      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Mobile apps built</div></div>
-      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Years of experience</div></div>
-      <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Technologies mastered</div></div>
+    <div class="about-visual">
+      <div class="about-tech-float">
+        <div class="tech-float-item"><span class="tech-dot react"></span>React</div>
+        <div class="tech-float-item"><span class="tech-dot rn"></span>React Native</div>
+        <div class="tech-float-item"><span class="tech-dot flutter"></span>TypeScript</div>
+        <div class="tech-float-item"><span class="tech-dot angular"></span>Firebase</div>
+        <div class="tech-float-item"><span class="tech-dot tailwind"></span>Expo</div>
+      </div>
+      <div class="about-stats-grid">
+        <div class="about-stat-card purple"><div class="about-stat-icon">&#128640;</div><div class="about-stat-num">15+</div><div class="about-stat-label">Websites delivered</div><div class="about-stat-arrow">&rarr;</div></div>
+        <div class="about-stat-card blue"><div class="about-stat-icon">&#128241;</div><div class="about-stat-num">9+</div><div class="about-stat-label">Mobile apps built</div><div class="about-stat-arrow">&rarr;</div></div>
+        <div class="about-stat-card teal"><div class="about-stat-icon">&#128197;</div><div class="about-stat-num">2.4</div><div class="about-stat-label">Years of experience</div><div class="about-stat-arrow">&rarr;</div></div>
+        <div class="about-stat-card orange"><div class="about-stat-icon">&#128230;</div><div class="about-stat-num">50K+</div><div class="about-stat-label">Google Play downloads</div><div class="about-stat-arrow">&rarr;</div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="skills">
   <div class="fade-up">
-    <p class="section-label">What I Use</p>
-    <h2 class="section-title">Skills &amp; <span>Technologies</span></h2>
+    <p class="section-label skills-label"><span class="label-diamond">&#9670;</span> What I Use <span class="label-dash"></span></p>
+    <h2 class="section-title skills-title">Skills &amp; <span>Technologies</span></h2>
+    <p class="section-subtitle">I build powerful solutions using modern tools and technologies</p>
   </div>
   <div class="skills-grid fade-up">
-    <div class="skill-category">
-      <div class="skill-cat-icon">&#9883;</div>
+    <div class="skill-category purple">
+      <div class="skill-cat-icon">&#127760;</div>
       <div class="skill-cat-title">Web Frontend</div>
+      <div class="skill-cat-underline"></div>
       <div class="skill-pills">
-        <span class="pill">React.js</span><span class="pill">Vue.js</span><span class="pill">Angular</span>
-        <span class="pill">Tailwind CSS</span><span class="pill">HTML5</span><span class="pill">CSS3</span>
-        <span class="pill">JavaScript ES6+</span>
+        <span class="pill">React.js</span><span class="pill">TypeScript</span><span class="pill">JavaScript</span>
+        <span class="pill">Angular</span><span class="pill">Bootstrap</span><span class="pill">HTML5</span><span class="pill">CSS3</span>
+        <span class="pill">PHP / MySQL</span><span class="pill">Node.js</span>
       </div>
+      <div class="skill-cat-art"><img src="assets/skill-web.png" alt=""/></div>
     </div>
-    <div class="skill-category">
+    <div class="skill-category blue">
       <div class="skill-cat-icon">&#128241;</div>
       <div class="skill-cat-title">Mobile Development</div>
+      <div class="skill-cat-underline"></div>
       <div class="skill-pills">
-        <span class="pill">React Native</span><span class="pill">Flutter</span>
-        <span class="pill">Expo</span><span class="pill">iOS &amp; Android</span>
+        <span class="pill">React Native</span><span class="pill">Expo (EAS, Router)</span>
+        <span class="pill">React Navigation</span><span class="pill">Redux</span><span class="pill">Zustand</span>
+        <span class="pill">Context API</span><span class="pill">iOS &amp; Android</span>
       </div>
+      <div class="skill-cat-art"><img src="assets/skill-mobile.png" alt=""/></div>
     </div>
-    <div class="skill-category">
+    <div class="skill-category orange">
       <div class="skill-cat-icon">&#128295;</div>
       <div class="skill-cat-title">Tools &amp; Workflow</div>
+      <div class="skill-cat-underline"></div>
       <div class="skill-pills">
-        <span class="pill">Git &amp; GitHub</span><span class="pill">VS Code</span>
-        <span class="pill">Figma</span><span class="pill">REST APIs</span><span class="pill">Firebase</span>
+        <span class="pill">Git &amp; GitHub</span><span class="pill">GitHub Actions</span><span class="pill">EAS Update (OTA)</span>
+        <span class="pill">Firebase / FCM</span><span class="pill">WebSockets</span><span class="pill">REST APIs</span><span class="pill">Postman</span>
       </div>
+      <div class="skill-cat-art"><img src="assets/skill-tools.png" alt=""/></div>
     </div>
-    <div class="skill-category">
+    <div class="skill-category teal">
       <div class="skill-cat-icon">&#129504;</div>
       <div class="skill-cat-title">Strengths</div>
+      <div class="skill-cat-underline"></div>
       <div class="skill-pills">
-        <span class="pill">Real-time apps</span><span class="pill">AI-driven UIs</span>
-        <span class="pill">Scalable architecture</span><span class="pill">Performance tuning</span>
-        <span class="pill">Responsive design</span>
+        <span class="pill">AI voice apps</span><span class="pill">Real-time apps</span>
+        <span class="pill">CI/CD</span><span class="pill">Push notifications</span>
+        <span class="pill">Code reviews &amp; mentoring</span><span class="pill">SEO</span>
       </div>
+      <div class="skill-cat-art"><img src="assets/skill-strengths.png" alt=""/></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="fade-up">
+    <p class="section-label">Career</p>
+    <h2 class="section-title">Work <span>Experience</span></h2>
+  </div>
+  <div class="exp-list fade-up">
+    <div class="exp-item">
+      <div class="exp-date">Sep 2025 &ndash; Present</div>
+      <div class="exp-role">Full Stack Mobile &amp; Web Developer</div>
+      <div class="exp-company">SP Associates</div>
+      <ul>
+        <li>Delivered 9+ mobile apps, 15+ websites and an AI voice-calling sales CRM, including Poshana (50K+ Google Play downloads).</li>
+        <li>Built LeadCloserAI (Python, FastAPI), which calls leads in Telugu, Hindi and English.</li>
+        <li>Built a PHP/MySQL admin panel that stores campaign leads, tracks status, exports to Excel/CSV and emails each lead to the owner.</li>
+        <li>Frontend for 6+ React Native (Expo) apps with TypeScript, Redux and Context API, integrating 30+ REST APIs per app.</li>
+        <li>Automated OTA releases with GitHub Actions and EAS Update (50+ updates shipped).</li>
+        <li>Firebase, FCM push notifications with deep linking, WebSockets, OTP flows; mentor juniors via code reviews.</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Mar 2025 &ndash; Sep 2025</div>
+      <div class="exp-role">React Native Developer</div>
+      <div class="exp-company">Tiqo Technologies Pvt Ltd</div>
+      <ul>
+        <li>SHAPPE, an accessibility app for users with visual and hearing disabilities.</li>
+        <li>One-to-one and group chat with WebSockets and JWT, real-time audio/video calling, live sign-language translation and speech-to-text.</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Jul 2024 &ndash; Jan 2025</div>
+      <div class="exp-role">Frontend Developer (Intern)</div>
+      <div class="exp-company">Saras India Systems Pvt Ltd</div>
+      <ul><li>Built responsive, interactive features for the MyOrigins genealogy website using React.js, HTML, CSS and JavaScript.</li></ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Sep 2023 &ndash; Dec 2023</div>
+      <div class="exp-role">Intern</div>
+      <div class="exp-company">Codegnan IT Solutions Pvt Ltd</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">2021 &ndash; 2024</div>
+      <div class="exp-role">B.Sc Computer Science and Technology</div>
+      <div class="exp-company">P B Siddhartha College of Arts &amp; Science, Vijayawada</div>
     </div>
   </div>
 </section>
 
 <section id="projects">
   <div class="fade-up">
-    <p class="section-label">My Work</p>
+    <p class="section-label">Selected Work</p>
     <h2 class="section-title">Projects I've <span>Built</span></h2>
+    <p class="section-subtitle proj-sub">Production apps and sites shipped for real clients &mdash; from a 50K+ download health app to AI voice sales agents.</p>
   </div>
+
   <div class="projects-tabs fade-up">
-    <button class="tab-btn active" onclick="filterProjects('all', this)">All Projects</button>
-    <button class="tab-btn" onclick="filterProjects('web', this)">Web</button>
-    <button class="tab-btn" onclick="filterProjects('mobile', this)">Mobile</button>
+    <button class="tab-btn active" onclick="filterProjects('all', this)">All <em>27</em></button>
+    <button class="tab-btn" onclick="filterProjects('mobile', this)">Mobile <em>10</em></button>
+    <button class="tab-btn" onclick="filterProjects('web', this)">Web <em>16</em></button>
+    <button class="tab-btn" onclick="filterProjects('ai', this)">AI <em>1</em></button>
   </div>
-  <div class="projects-grid fade-up">
 
-    <div class="project-card" data-type="mobile">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">&#127869;</div>
-      <div class="project-body">
-        <div class="project-type mobile">Mobile App</div>
-        <div class="project-name">Poshana</div>
-        <p class="project-desc">AI-driven nutrition &amp; food delivery app by SP Associates. Real-time ordering, personalised meal recommendations, and seamless UX across iOS &amp; Android.</p>
-        <div class="project-tech">
-          <span class="tech-tag">React Native</span><span class="tech-tag">AI/ML</span><span class="tech-tag">Real-time</span><span class="tech-tag">Firebase</span>
-        </div>
-        <a href="https://poshana.live/" target="_blank" class="project-link">Visit site &rarr;</a>
+  <div class="feat-list" id="featList">
+    <article class="feat project-item" data-type="mobile">
+      <div class="feat-visual" style="--c1:#22c55e;--c2:#0ea5e9"><div class="feat-glow"></div><div class="phone"><div class="phone-notch"></div><div class="phone-screen" style="background:linear-gradient(160deg,#22c55e,#0ea5e9)"><div class="ps-head"><b></b><em></em></div><div class="u-hi">Good morning, Asha</div><div class="u-ring"><b>1,420</b><span>kcal left</span></div><div class="u-meal"><i>&#127859;</i><div><b>Breakfast</b><span>Oats &amp; berries &middot; 320 kcal</span></div></div><div class="u-meal"><i>&#129367;</i><div><b>Lunch</b><span>Quinoa bowl &middot; 540 kcal</span></div></div><div class="u-meal"><i>&#128167;</i><div><b>Water reminder</b><span>Next in 30 min</span></div></div><div class="ps-tab"><u></u><u></u><u></u><u></u></div></div></div><div class="chip chip1"><b>50K+</b><span>Play Store downloads</span></div><div class="chip chip2"><b>4.0★</b><span>Average rating</span></div></div>
+      <div class="feat-info">
+        <div class="feat-top"><span class="feat-num">01</span><span class="status live"><i></i>Live on Google Play</span></div>
+        <h3 class="feat-name">Poshana</h3>
+        <p class="feat-desc">Health and nutrition app on Android and iOS with personalised meal plans, activity tracking and meal-reminder push notifications that deep-link to specific screens.</p>
+        <ul class="feat-pts"><li>Firebase Auth, Firestore and FCM</li><li>Deep-linked reminders</li><li>Shipped via EAS OTA updates</li></ul>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">Firebase</span><span class="tech-tag">FCM</span></div>
+        <a href="https://poshana.live/" target="_blank" rel="noopener" class="feat-link">Visit site <span>&rarr;</span></a>
       </div>
-    </div>
+    </article>
 
-    <div class="project-card" data-type="mobile">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#0f2027,#203a43);">&#128179;</div>
-      <div class="project-body">
-        <div class="project-type mobile">Mobile App</div>
-        <div class="project-name">EasyMyCash</div>
-        <p class="project-desc">B2B online service provider app streamlining financial transactions and business services for enterprises. Built for performance and reliability at scale.</p>
-        <div class="project-tech">
-          <span class="tech-tag">React Native</span><span class="tech-tag">B2B</span><span class="tech-tag">Fintech</span><span class="tech-tag">REST API</span>
-        </div>
-        <a href="https://easymycash.com/" target="_blank" class="project-link">Visit site &rarr;</a>
+    <article class="feat project-item rev" data-type="ai">
+      <div class="feat-visual" style="--c1:#8b5cf6;--c2:#ec4899"><div class="feat-glow"></div><div class="browser"><div class="br-bar"><i></i><i></i><i></i><span>geniusbot.co.in</span></div><img class="br-shot" src="assets/shots/geniusbot.webp" alt="LeadCloserAI website screenshot" loading="lazy"/></div><div class="chip chip1"><b>3</b><span>Languages on live calls</span></div><div class="chip chip2"><b>24/7</b><span>Automated outreach</span></div></div>
+      <div class="feat-info">
+        <div class="feat-top"><span class="feat-num">02</span><span class="status live"><i></i>Live · AI Product</span></div>
+        <h3 class="feat-name">LeadCloserAI</h3>
+        <p class="feat-desc">AI voice-calling sales CRM (GeniusBot) that calls leads in Telugu, Hindi and Indian English, handles objections, books demos and saves English post-call summaries.</p>
+        <ul class="feat-pts"><li>Real-time voice pipeline</li><li>Objection handling and lead scoring</li><li>Alembic migrations on PostgreSQL</li></ul>
+        <div class="project-tech"><span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Pipecat</span><span class="tech-tag">Sarvam AI</span></div>
+        <a href="https://geniusbot.co.in/" target="_blank" rel="noopener" class="feat-link">Visit site <span>&rarr;</span></a>
       </div>
-    </div>
+    </article>
 
-    <div class="project-card" data-type="mobile">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#1e0030,#2d0050);">&#128717;</div>
-      <div class="project-body">
-        <div class="project-type mobile">Mobile App</div>
-        <div class="project-name">MSR Namma Kadai</div>
-        <p class="project-desc">Full-featured mobile shopping app with product listings, cart management, secure checkout, and order tracking &mdash; smooth cross-platform performance.</p>
-        <div class="project-tech">
-          <span class="tech-tag">Flutter</span><span class="tech-tag">E-commerce</span><span class="tech-tag">Payment Gateway</span>
-        </div>
-        <a href="https://msrnammakadai.com/" target="_blank" class="project-link">Visit site &rarr;</a>
+    <article class="feat project-item" data-type="mobile">
+      <div class="feat-visual" style="--c1:#f59e0b;--c2:#ef4444"><div class="feat-glow"></div><div class="phone"><div class="phone-notch"></div><div class="phone-screen" style="background:linear-gradient(160deg,#f59e0b,#ef4444)"><div class="ps-head"><b></b><em></em></div><div class="u-hi">New job request</div><div class="u-map"><em></em><em></em><em></em></div><div class="u-meal"><i>&#128295;</i><div><b>AC repair &middot; 2.1 km</b><span>Today, 4:30 PM &middot; RM 120</span></div></div><div class="u-timer">Expires in 0:24</div><div class="u-btns"><u>Decline</u><u class="go">Accept</u></div><div class="ps-tab"><u></u><u></u><u></u><u></u></div></div></div><div class="chip chip1"><b>2</b><span>Apps, one codebase</span></div><div class="chip chip2"><b>30s</b><span>Repeating job alerts</span></div></div>
+      <div class="feat-info">
+        <div class="feat-top"><span class="feat-num">03</span><span class="status live"><i></i>Live on Google Play</span></div>
+        <h3 class="feat-name">SquadFix</h3>
+        <p class="feat-desc">At-home services marketplace for a Malaysia-based client: two apps, Customer and Service Provider, from one codebase.</p>
+        <ul class="feat-pts"><li>Rapido-style job alerts with sound and vibration</li><li>Scheduling with conflict detection</li><li>Bidding, live GPS tracking, chat and provider wallet</li></ul>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">TypeScript</span><span class="tech-tag">FCM</span></div>
+        <span class="project-note">Client project &middot; source confidential</span>
       </div>
-    </div>
+    </article>
 
-    <div class="project-card" data-type="mobile">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#0d1421,#1a2a3d);">&#128241;</div>
-      <div class="project-body">
-        <div class="project-type mobile">Mobile App</div>
-        <div class="project-name">DXEmpire</div>
-        <p class="project-desc">B2B &amp; B2C marketplace app for certified refurbished mobiles and laptops, with a 5-tier device grading system, wholesale partner dashboards, and real-time logistics tracking.</p>
-        <div class="project-tech">
-          <span class="tech-tag">iOS &amp; Android</span><span class="tech-tag">E-commerce</span><span class="tech-tag">B2B Marketplace</span>
-        </div>
-        <a href="https://dxempire.in/" target="_blank" class="project-link">Visit site &rarr;</a>
+    <article class="feat project-item rev" data-type="web">
+      <div class="feat-visual" style="--c1:#06b6d4;--c2:#3b82f6"><div class="feat-glow"></div><div class="browser"><div class="br-bar"><i></i><i></i><i></i><span>kavuriestates.com</span></div><img class="br-shot" src="assets/shots/kavuri.webp" alt="KAVURI Estates website screenshot" loading="lazy"/></div><div class="chip chip1"><b>3</b><span>Cities covered</span></div><div class="chip chip2"><b>4</b><span>Listing categories</span></div></div>
+      <div class="feat-info">
+        <div class="feat-top"><span class="feat-num">04</span><span class="status web"><i></i>Live website</span></div>
+        <h3 class="feat-name">KAVURI Estates</h3>
+        <p class="feat-desc">Property discovery platform for Hyderabad, Vizag and Vijayawada: buy/rent/lease listings, Stay &amp; Book, venues, and a full admin panel for approvals and payments.</p>
+        <ul class="feat-pts"><li>Admin approvals and rejections</li><li>Image management and payments</li><li>Partner accounts</li></ul>
+        <div class="project-tech"><span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">MongoDB</span></div>
+        <a href="https://kavuriestates.com/" target="_blank" rel="noopener" class="feat-link">Visit site <span>&rarr;</span></a>
       </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#2d1b00,#4a2e00);">&#129384;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">Papads.in</div>
-        <p class="project-desc">Snack e-commerce store with product catalogue, cart, and UPI payment integration. Built for a local brand to reach customers online.</p>
-        <div class="project-tech">
-          <span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">E-commerce</span><span class="tech-tag">UPI Payment</span>
-        </div>
-        <a href="https://papads.in/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#001a33,#003366);">&#127970;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">SP Associates</div>
-        <p class="project-desc">Corporate technology company site showcasing IT solutions, mobile app development, digital marketing, and industry partnerships including AWS &amp; Microsoft.</p>
-        <div class="project-tech">
-          <span class="tech-tag">React</span><span class="tech-tag">Tailwind</span><span class="tech-tag">Corporate</span>
-        </div>
-        <a href="https://spassociates.online/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#0d2b0d,#1a4a1a);">&#129367;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">Kanna Delights</div>
-        <p class="project-desc">Healthy snack ordering site for parties &amp; corporate meetings. No palm oil, no preservatives, gluten-free &mdash; with online ordering and menu showcase.</p>
-        <div class="project-tech">
-          <span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">Food &amp; Beverage</span><span class="tech-tag">Online Ordering</span>
-        </div>
-        <a href="https://kannadelights.com/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#1a0d2b,#2d1a4a);">&#128218;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">SV Home Tuitions</div>
-        <p class="project-desc">Educational platform connecting students with home tutors. Clean interface for browsing tutor profiles and booking sessions.</p>
-        <div class="project-tech">
-          <span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">Education</span>
-        </div>
-        <a href="https://svhometutions.com/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#001220,#00243d);">&#128202;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">SSA Data Solutions</div>
-        <p class="project-desc">Data solutions company website highlighting analytics, business intelligence services, and enterprise data management capabilities.</p>
-        <div class="project-tech">
-          <span class="tech-tag">React</span><span class="tech-tag">Data &amp; Analytics</span>
-        </div>
-        <a href="https://ssadatasolutions.com/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#1a1200,#332400);">&#9999;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">Pencil Peel</div>
-        <p class="project-desc">Creative brand website with a playful aesthetic, built to showcase products and engage audiences with smooth animations and a modern layout.</p>
-        <div class="project-tech">
-          <span class="tech-tag">Angular.js</span><span class="tech-tag">Creative Brand</span>
-        </div>
-        <a href="https://pencilpeel.com/home" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#0a1500,#152500);">&#128200;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">100 Crores Company</div>
-        <p class="project-desc">Business growth platform website with a bold, results-driven brand identity. Designed to convert and communicate value to enterprise clients.</p>
-        <div class="project-tech">
-          <span class="tech-tag">React.js/node.js</span><span class="tech-tag">Business</span>
-        </div>
-        <a href="https://100crorescompany.com/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#001a10,#003320);">&#128188;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">Sai Balaji Plastics</div>
-        <p class="project-desc">Industrial plastics manufacturer website with product catalogue and business enquiry system. Clean, professional design for a manufacturing brand.</p>
-        <div class="project-tech">
-          <span class="tech-tag">React js</span><span class="tech-tag">Manufacturing</span>
-        </div>
-        <a href="https://www.saibalajiplastics.online/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#1a1400,#332800);">&#128176;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">Aruna Enterprises &ndash; Chit Fund Management</div>
-        <p class="project-desc">Full-stack admin panel to manage chit fund groups, members, payments, and lift tracking. Built for a local chit fund business to replace manual record-keeping.</p>
-        <div class="project-tech">
-          <span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Fintech</span><span class="tech-tag">Multi-group Management</span><span class="tech-tag">WhatsApp Integration</span>
-        </div>
-        <a href="http://arunaenterprise.com" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#001a1a,#003333);">&#127968;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">KAVURI Estates &ndash; Real Estate &amp; Stay Platform</div>
-        <p class="project-desc">Property discovery and listing platform with classifieds (buy/rent/lease/invest), Stay &amp; Book (PG, Hostel, Co-living, Resort, Farmhouse, Villa), and Venue listings. Features a full admin panel for listing approvals/rejections, image management, payment integration, and partner accounts. Built to replace manual brokerage workflows for a Hyderabad real estate brand.</p>
-        <div class="project-tech">
-          <span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Express</span><span class="tech-tag">Real Estate</span><span class="tech-tag">Admin Panel</span><span class="tech-tag">Stay &amp; Book</span><span class="tech-tag">Venues</span>
-        </div>
-        <a href="https://kavuriestates.com/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#2b0d1a,#4a1a2d);">&#128092;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">Perfect Look Collections</div>
-        <p class="project-desc">E-commerce store for premium sarees &mdash; Banarasi, Kanjeevaram, cotton, georgette, and bridal &amp; festive collections, curated with global shipping support.</p>
-        <div class="project-tech">
-          <span class="tech-tag">E-commerce</span><span class="tech-tag">Fashion &amp; Apparel</span><span class="tech-tag">Global Shipping</span>
-        </div>
-        <a href="https://perfectlookcollections.com/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#1a0026,#33004d);">&#128090;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">Sri Durga Exclusive</div>
-        <p class="project-desc">Online storefront for a Hyderabad women's fashion boutique offering designer kurtis, readymade dresses, and ethnic wear &mdash; bringing a trusted local retailer online.</p>
-        <div class="project-tech">
-          <span class="tech-tag">E-commerce</span><span class="tech-tag">Fashion &amp; Apparel</span><span class="tech-tag">Boutique</span>
-        </div>
-        <a href="https://sridurgaexclusive.com/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#141414,#2b2b2b);">&#128296;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">MI Ironworld</div>
-        <p class="project-desc">Corporate site for a Hyderabad custom metal fabrication company &mdash; staircases, railings, gates, and architectural metalwork, with a quote-request system for design-to-installation enquiries.</p>
-        <div class="project-tech">
-          <span class="tech-tag">Corporate</span><span class="tech-tag">Manufacturing</span><span class="tech-tag">Lead Generation</span>
-        </div>
-        <a href="https://miironworld.com/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project-card" data-type="web">
-      <div class="project-thumb" style="background:linear-gradient(135deg,#0d1a0d,#1a331a);">&#127968;</div>
-      <div class="project-body">
-        <div class="project-type web">Website</div>
-        <div class="project-name">Property Deals India</div>
-        <p class="project-desc">Real estate listing site for HMDA &amp; TS RERA-approved plots and farmland across Hyderabad's eastern corridor, with investment advisory and loan-assistance enquiry flows.</p>
-        <div class="project-tech">
-          <span class="tech-tag">Real Estate</span><span class="tech-tag">Lead Generation</span><span class="tech-tag">Property Listings</span>
-        </div>
-        <a href="https://propertydealsindia.online/" target="_blank" class="project-link">Visit site &rarr;</a>
-      </div>
-    </div>
-
+    </article>
   </div>
+
+  <h3 class="more-title" id="moreTitle">More work</h3>
+  <div class="projects-grid" id="projGrid">
+    <article class="pcard project-item" data-type="mobile">
+      <div class="pcard-cover" style="--c1:#06b6d4;--c2:#6366f1">
+        <div class="mini-phone"><div class="mp-screen"><b>EM</b><u></u><u></u><u></u></div></div>
+        <span class="status live"><i></i>Live on Google Play</span>
+        <span class="pcard-kind">&#128241; Mobile</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">EasyMyCash</h3>
+        <p class="pcard-desc">B2B payment app: recharge, bill payments and PAN services for Retailers and Distributors with OTP login, JWT and role-based flows.</p>
+        <div class="pcard-metric">&#9670; 4.6★ on Google Play</div>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">Fintech</span><span class="tech-tag">JWT</span></div>
+        <div class="pcard-foot"><a href="https://easymycash.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="mobile">
+      <div class="pcard-cover" style="--c1:#a855f7;--c2:#ec4899">
+        <div class="mini-phone"><div class="mp-screen"><b>MK</b><u></u><u></u><u></u></div></div>
+        <span class="status live"><i></i>Live on Google Play</span>
+        <span class="pcard-kind">&#128241; Mobile</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">MSR Namma Kadai</h3>
+        <p class="pcard-desc">E-commerce app for daily essentials with delivery-partner workflows, real-time order push notifications, OTP and address management.</p>
+        <div class="pcard-metric">&#9670; Delivery-partner flow</div>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">FCM</span></div>
+        <div class="pcard-foot"><a href="https://msrnammakadai.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="mobile">
+      <div class="pcard-cover" style="--c1:#3b82f6;--c2:#1e40af">
+        <div class="mini-phone"><div class="mp-screen"><b>DX</b><u></u><u></u><u></u></div></div>
+        <span class="status live"><i></i>Live on Google Play</span>
+        <span class="pcard-kind">&#128241; Mobile</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">DXEmpire</h3>
+        <p class="pcard-desc">Refurbished electronics app covering Sales, Partner (B2B dealer) and Warehouse operations, synced in real time with a Laravel API.</p>
+        <div class="pcard-metric">&#9670; 3 operational roles</div>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">Laravel API</span></div>
+        <div class="pcard-foot"><a href="https://dxempire.in/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="mobile">
+      <div class="pcard-cover" style="--c1:#ef4444;--c2:#7c3aed">
+        <div class="mini-phone"><div class="mp-screen"><b>AD</b><u></u><u></u><u></u></div></div>
+        <span class="status live"><i></i>Live on Google Play</span>
+        <span class="pcard-kind">&#128241; Mobile</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">ADCC Pro</h3>
+        <p class="pcard-desc">Accessible cinema app delivering synced audio description and closed captions to blind, low-vision and deaf viewers.</p>
+        <div class="pcard-metric">&#9670; Real-time audio sync</div>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Expo</span><span class="tech-tag">Accessibility</span></div>
+        <div class="pcard-foot"><span class="project-note">Client project &middot; source confidential</span></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="mobile">
+      <div class="pcard-cover" style="--c1:#14b8a6;--c2:#0ea5e9">
+        <div class="mini-phone"><div class="mp-screen"><b>SH</b><u></u><u></u><u></u></div></div>
+        <span class="status web"><i></i>Delivered</span>
+        <span class="pcard-kind">&#128241; Mobile</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">SHAPPE</h3>
+        <p class="pcard-desc">Accessibility app for visually and hearing impaired users: chat, real-time audio/video calls, sign-language translation, speech-to-text and LiDAR navigation.</p>
+        <div class="pcard-metric">&#9670; Built at Tiqo Technologies</div>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">WebSockets</span><span class="tech-tag">JWT</span><span class="tech-tag">RTC</span></div>
+        <div class="pcard-foot"><span class="project-note">Client project &middot; source confidential</span></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="mobile">
+      <div class="pcard-cover" style="--c1:#d946ef;--c2:#6366f1">
+        <div class="mini-phone"><div class="mp-screen"><b>NV</b><u></u><u></u><u></u></div></div>
+        <span class="status dev"><i></i>In deployment</span>
+        <span class="pcard-kind">&#128241; Mobile</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">NewVibes</h3>
+        <p class="pcard-desc">Friends and chat app with OTP login, discovery filters, real-time chat, voice calling, Play Billing and FCM.</p>
+        <div class="pcard-metric">&#9670; 71 REST endpoints</div>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Laravel API</span></div>
+        <div class="pcard-foot"><span class="project-note">Client project &middot; source confidential</span></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="mobile">
+      <div class="pcard-cover" style="--c1:#f97316;--c2:#eab308">
+        <div class="mini-phone"><div class="mp-screen"><b>SS</b><u></u><u></u><u></u></div></div>
+        <span class="status dev"><i></i>In development</span>
+        <span class="pcard-kind">&#128241; Mobile</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Samatha Sankalpam</h3>
+        <p class="pcard-desc">Membership app with 20+ screens and a QR-based digital ID.</p>
+        <div class="pcard-metric">&#9670; 20+ screens</div>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">QR ID</span></div>
+        <div class="pcard-foot"><span class="project-note">Client project &middot; source confidential</span></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="mobile">
+      <div class="pcard-cover" style="--c1:#22c55e;--c2:#84cc16">
+        <div class="mini-phone"><div class="mp-screen"><b>VN</b><u></u><u></u><u></u></div></div>
+        <span class="status dev"><i></i>In development</span>
+        <span class="pcard-kind">&#128241; Mobile</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Venonto</h3>
+        <p class="pcard-desc">Urban farming app with 25+ screens and a booking flow.</p>
+        <div class="pcard-metric">&#9670; 25+ screens</div>
+        <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">Booking</span></div>
+        <div class="pcard-foot"><span class="project-note">Client project &middot; source confidential</span></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#0ea5e9;--c2:#2563eb">
+        <img class="pcard-shot" src="assets/shots/spassociates.webp" alt="Company Website &amp; Lead Admin Panel website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Company Website &amp; Lead Admin Panel</h3>
+        <p class="pcard-desc">Company site with a custom PHP admin panel: campaign leads are stored, sorted by service, status-tracked, exported to Excel/CSV and emailed to the owner automatically.</p>
+        <div class="pcard-metric">&#9670; Zero manual lead handling</div>
+        <div class="project-tech"><span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">Lead Tracking</span></div>
+        <div class="pcard-foot"><a href="https://spassociates.online/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover" style="--c1:#f59e0b;--c2:#b45309">
+        <span class="pcard-mono">AE</span>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Aruna Enterprises</h3>
+        <p class="pcard-desc">Chit fund management system: members, groups, monthly payments, winners and reports across 11 screens, with a 47-route REST API, JWT refresh tokens and role-based admin access.</p>
+        <div class="pcard-metric">&#9670; 47 REST routes · 11 screens</div>
+        <div class="project-tech"><span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">JWT</span></div>
+        <div class="pcard-foot"><a href="http://arunaenterprise.com" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover" style="--c1:#6366f1;--c2:#8b5cf6">
+        <span class="pcard-mono">FC</span>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Futurecareerhubs</h3>
+        <p class="pcard-desc">Recruitment and talent-solutions site with Oracle ERP-focused content, recruitment process flows and industry-specific sections.</p>
+        <div class="pcard-metric">&#9670; Oracle ERP content</div>
+        <div class="project-tech"><span class="tech-tag">Frontend</span><span class="tech-tag">Responsive</span></div>
+        <div class="pcard-foot"><a href="https://futurecareerhubs.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#64748b;--c2:#334155">
+        <img class="pcard-shot" src="assets/shots/rbsspens.webp" alt="RBSSPENS Hub website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">RBSSPENS Hub</h3>
+        <p class="pcard-desc">B2B wholesale e-commerce site with product catalogues, an interactive Pen Studio, WhatsApp ordering and quote requests.</p>
+        <div class="pcard-metric">&#9670; Live Pen Studio</div>
+        <div class="project-tech"><span class="tech-tag">E-commerce</span><span class="tech-tag">WhatsApp</span><span class="tech-tag">B2B</span></div>
+        <div class="pcard-foot"><a href="https://rbsspenhub.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#ec4899;--c2:#be185d">
+        <img class="pcard-shot" src="assets/shots/perfectlook.webp" alt="Perfect Look Collections website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Perfect Look Collections</h3>
+        <p class="pcard-desc">E-commerce store for premium sarees: Banarasi, Kanjeevaram, cotton and bridal collections with global shipping.</p>
+        <div class="pcard-metric">&#9670; Global shipping</div>
+        <div class="project-tech"><span class="tech-tag">E-commerce</span><span class="tech-tag">Fashion</span></div>
+        <div class="pcard-foot"><a href="https://perfectlookcollections.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover" style="--c1:#a855f7;--c2:#7e22ce">
+        <span class="pcard-mono">SD</span>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Sri Durga Exclusive</h3>
+        <p class="pcard-desc">Online storefront for a Hyderabad women's fashion boutique: designer kurtis, readymade dresses and ethnic wear.</p>
+        <div class="pcard-metric">&#9670; Boutique goes online</div>
+        <div class="project-tech"><span class="tech-tag">E-commerce</span><span class="tech-tag">Boutique</span></div>
+        <div class="pcard-foot"><a href="https://sridurgaexclusive.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#71717a;--c2:#3f3f46">
+        <img class="pcard-shot" src="assets/shots/miiron.webp" alt="MI Ironworld website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">MI Ironworld</h3>
+        <p class="pcard-desc">Corporate site for a custom metal fabrication company with a quote-request system from design to installation.</p>
+        <div class="pcard-metric">&#9670; Quote-request flow</div>
+        <div class="project-tech"><span class="tech-tag">Corporate</span><span class="tech-tag">Lead Generation</span></div>
+        <div class="pcard-foot"><a href="https://miironworld.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#16a34a;--c2:#065f46">
+        <img class="pcard-shot" src="assets/shots/propertydeals.webp" alt="Property Deals India website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Property Deals India</h3>
+        <p class="pcard-desc">Listings for HMDA and TS RERA-approved plots and farmland, with investment advisory and loan-assistance enquiry flows.</p>
+        <div class="pcard-metric">&#9670; RERA-approved listings</div>
+        <div class="project-tech"><span class="tech-tag">Real Estate</span><span class="tech-tag">Lead Generation</span></div>
+        <div class="pcard-foot"><a href="https://propertydealsindia.online/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#10b981;--c2:#047857">
+        <img class="pcard-shot" src="assets/shots/saibalaji.webp" alt="Sai Balaji Plastics website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Sai Balaji Plastics</h3>
+        <p class="pcard-desc">Industrial plastics manufacturer site with a product catalogue and business enquiry system.</p>
+        <div class="pcard-metric">&#9670; Product catalogue</div>
+        <div class="project-tech"><span class="tech-tag">React.js</span><span class="tech-tag">Manufacturing</span></div>
+        <div class="pcard-foot"><a href="https://www.saibalajiplastics.online/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#84cc16;--c2:#4d7c0f">
+        <img class="pcard-shot" src="assets/shots/hundredcrores.webp" alt="100 Crores Company website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">100 Crores Company</h3>
+        <p class="pcard-desc">Business growth platform site with a bold, results-driven brand identity built to convert enterprise clients.</p>
+        <div class="pcard-metric">&#9670; Conversion-focused</div>
+        <div class="project-tech"><span class="tech-tag">React.js</span><span class="tech-tag">Node.js</span><span class="tech-tag">Business</span></div>
+        <div class="pcard-foot"><a href="https://100crorescompany.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#facc15;--c2:#ca8a04">
+        <img class="pcard-shot" src="assets/shots/pencilpeel.webp" alt="Pencil Peel website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Pencil Peel</h3>
+        <p class="pcard-desc">Responsive company website for a digital marketing and software company, built with Angular.</p>
+        <div class="pcard-metric">&#9670; Angular build</div>
+        <div class="project-tech"><span class="tech-tag">Angular</span><span class="tech-tag">Creative Brand</span></div>
+        <div class="pcard-foot"><a href="https://pencilpeel.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover" style="--c1:#0ea5e9;--c2:#1d4ed8">
+        <span class="pcard-mono">SA</span>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">SSA Data Solutions</h3>
+        <p class="pcard-desc">Data solutions company site highlighting analytics, BI services and enterprise data management.</p>
+        <div class="pcard-metric">&#9670; Analytics services</div>
+        <div class="project-tech"><span class="tech-tag">React</span><span class="tech-tag">Analytics</span></div>
+        <div class="pcard-foot"><a href="https://ssadatasolutions.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#65a30d;--c2:#166534">
+        <img class="pcard-shot" src="assets/shots/kanna.webp" alt="Kanna Delights website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Kanna Delights</h3>
+        <p class="pcard-desc">Healthy snack ordering site for parties and corporate meetings: no palm oil, no preservatives, gluten-free.</p>
+        <div class="pcard-metric">&#9670; Online ordering</div>
+        <div class="project-tech"><span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">Online Ordering</span></div>
+        <div class="pcard-foot"><a href="https://kannadelights.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#f97316;--c2:#c2410c">
+        <img class="pcard-shot" src="assets/shots/papads.webp" alt="Papads.in website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">Papads.in</h3>
+        <p class="pcard-desc">Snack e-commerce store with a product catalogue, cart and UPI payment integration for a local brand.</p>
+        <div class="pcard-metric">&#9670; UPI payments</div>
+        <div class="project-tech"><span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">UPI Payment</span></div>
+        <div class="pcard-foot"><a href="https://papads.in/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#8b5cf6;--c2:#4c1d95">
+        <img class="pcard-shot" src="assets/shots/svhome.webp" alt="SV Home Tuitions website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">SV Home Tuitions</h3>
+        <p class="pcard-desc">Educational platform connecting students with home tutors: browse tutor profiles and book sessions.</p>
+        <div class="pcard-metric">&#9670; Tutor discovery</div>
+        <div class="project-tech"><span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">Education</span></div>
+        <div class="pcard-foot"><a href="https://svhometutions.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+  </div>
+  <div class="show-more-wrap"><button class="show-more" id="showMore" onclick="toggleMore()">Show all projects <span>&darr;</span></button></div>
 </section>
 
 <section id="contact">
   <div class="fade-up contact-inner">
     <p class="section-label">Let's Talk</p>
     <h2 class="section-title">Got a project?<br/><span>Let's build it.</span></h2>
-    <p>Whether it's a web app, a mobile product, or you just want to say hi &mdash; my inbox is always open. I'm currently available for freelance and full-time opportunities.</p>
-    <div class="email-badge">maheshhrj2003@gmail.com</div>
+    <p>Whether it's a web app, a mobile product, or you just want to say hi &mdash; my inbox is always open. I'm currently available for freelance and full-time opportunities (1 month notice).</p>
+    <div class="email-badge">maheshhrj2003@gmail.com &middot; +91 62810 12236</div>
     <div class="contact-links">
       <a href="mailto:maheshhrj2003@gmail.com" class="contact-link">&#9993; Email Me</a>
+      <a href="tel:+916281012236" class="contact-link">&#128222; Call Me</a>
+      <a href="assets/Mahesh_Veerlapalli_Resume.pdf" download class="contact-link">&#11015; Resume</a>
       <a href="https://github.com/maheshhrj2003-tech" target="_blank" class="contact-link">&#128025; GitHub</a>
       <a href="https://www.linkedin.com/in/mahesh-veerlapalli-bb385027a/" target="_blank" class="contact-link">&#128188; LinkedIn</a>
     </div>
@@ -498,19 +966,38 @@
 </section>
 
 <footer>
-  <span>&copy; 2025 <span class="footer-grad">Mahesh Veerlapalli</span></span>
-  <span>Frontend Developer &middot; Hyderabad, India</span>
+  <span>&copy; 2026 <span class="footer-grad">Mahesh Veerlapalli</span></span>
+  <span>Web &amp; Mobile Developer &middot; Hyderabad, India &middot; +91 62810 12236</span>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.25/dist/lenis.min.js"></script>
 <script>
+  const INITIAL = 6;
+  let currentFilter = 'all', expanded = false;
+  function applyProjects() {
+    document.querySelectorAll('.feat').forEach(f => {
+      f.classList.toggle('is-hidden', !(currentFilter === 'all' || f.dataset.type === currentFilter));
+    });
+    const cards = [...document.querySelectorAll('.pcard')].filter(c => currentFilter === 'all' || c.dataset.type === currentFilter);
+    document.querySelectorAll('.pcard').forEach(c => c.classList.add('is-hidden'));
+    cards.forEach((c, i) => { if (expanded || i < INITIAL) c.classList.remove('is-hidden'); });
+    const btn = document.getElementById('showMore');
+    btn.classList.toggle('hidden', cards.length <= INITIAL);
+    btn.innerHTML = expanded ? 'Show fewer <span>&uarr;</span>' : 'Show all ' + cards.length + ' projects <span>&darr;</span>';
+    document.getElementById('moreTitle').style.display = cards.length ? '' : 'none';
+  }
   function filterProjects(type, btn) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    document.querySelectorAll('.project-card').forEach(card => {
-      card.style.display = (type === 'all' || card.dataset.type === type) ? 'flex' : 'none';
-    });
+    currentFilter = type; expanded = false; applyProjects();
   }
+  function toggleMore() { expanded = !expanded; applyProjects(); }
+  applyProjects();
+  document.querySelectorAll('.pcard').forEach(c => c.addEventListener('mousemove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
