@@ -304,6 +304,15 @@
   .u-map em:nth-child(1) { left: 20%; top: 60%; } .u-map em:nth-child(2) { left: 55%; top: 30%; background: #22c55e; } .u-map em:nth-child(3) { left: 78%; top: 66%; }
   .u-timer { align-self: center; color: #fff; font-size: .6rem; background: rgba(0,0,0,.3); border-radius: 100px; padding: .2rem .7rem; }
   .u-btns { display: flex; gap: .4rem; } .u-btns u { flex: 1; text-decoration: none; text-align: center; color: #fff; font-size: .62rem; padding: .45rem 0; border-radius: 10px; background: rgba(0,0,0,.3); } .u-btns u.go { background: #fff; color: #111; font-weight: 700; }
+
+  .combo-phone { position: absolute; z-index: 3; right: 7%; bottom: -60px; }
+  .combo-phone .phone { width: 150px; height: 290px; transform: rotate(5deg); padding: 7px; border-radius: 28px; }
+  .combo-phone .phone-screen { border-radius: 22px; padding: 1.6rem .6rem .6rem; gap: .4rem; }
+  .combo-phone .u-map { height: 64px; } .combo-phone .u-hi { font-size: .62rem; }
+  .combo-phone .u-meal b { font-size: .52rem; } .combo-phone .u-meal span { font-size: .45rem; }
+  .combo-phone .u-timer, .combo-phone .u-btns u { font-size: .5rem; }
+  .feat:hover .combo-phone .phone { transform: rotate(0) translateY(-6px); }
+  .feat-visual:has(.combo-phone) .browser { width: 84%; max-width: 480px; margin: -60px 0 0 -40px; }
   #contact { text-align: center; }
   .contact-inner { max-width: 600px; margin: 0 auto; }
   .contact-inner p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; }
@@ -575,14 +584,14 @@
     </article>
 
     <article class="feat project-item" data-type="mobile">
-      <div class="feat-visual" style="--c1:#f59e0b;--c2:#ef4444"><div class="feat-glow"></div><div class="phone"><div class="phone-notch"></div><div class="phone-screen" style="background:linear-gradient(160deg,#f59e0b,#ef4444)"><div class="ps-head"><b></b><em></em></div><div class="u-hi">New job request</div><div class="u-map"><em></em><em></em><em></em></div><div class="u-meal"><i>&#128295;</i><div><b>AC repair &middot; 2.1 km</b><span>Today, 4:30 PM &middot; RM 120</span></div></div><div class="u-timer">Expires in 0:24</div><div class="u-btns"><u>Decline</u><u class="go">Accept</u></div><div class="ps-tab"><u></u><u></u><u></u><u></u></div></div></div><div class="chip chip1"><b>2</b><span>Apps, one codebase</span></div><div class="chip chip2"><b>30s</b><span>Repeating job alerts</span></div></div>
+      <div class="feat-visual" style="--c1:#f59e0b;--c2:#ef4444"><div class="feat-glow"></div><div class="browser"><div class="br-bar"><i></i><i></i><i></i><span>www.squadfixapp.com</span></div><img class="br-shot" src="assets/shots/squadfix.webp" alt="SquadFix website screenshot" loading="lazy"/></div><div class="combo-phone"><div class="phone"><div class="phone-notch"></div><div class="phone-screen" style="background:linear-gradient(160deg,#f59e0b,#ef4444)"><div class="ps-head"><b></b><em></em></div><div class="u-hi">New job request</div><div class="u-map"><em></em><em></em><em></em></div><div class="u-meal"><i>&#128295;</i><div><b>AC repair &middot; 2.1 km</b><span>Today, 4:30 PM &middot; RM 120</span></div></div><div class="u-timer">Expires in 0:24</div><div class="u-btns"><u>Decline</u><u class="go">Accept</u></div><div class="ps-tab"><u></u><u></u><u></u><u></u></div></div></div></div><div class="chip chip1"><b>2</b><span>Apps, one codebase</span></div><div class="chip chip2"><b>30s</b><span>Repeating job alerts</span></div></div>
       <div class="feat-info">
         <div class="feat-top"><span class="feat-num">03</span><span class="status live"><i></i>Live on Google Play</span></div>
         <h3 class="feat-name">SquadFix</h3>
         <p class="feat-desc">At-home services marketplace for a Malaysia-based client: two apps, Customer and Service Provider, from one codebase.</p>
         <ul class="feat-pts"><li>Rapido-style job alerts with sound and vibration</li><li>Scheduling with conflict detection</li><li>Bidding, live GPS tracking, chat and provider wallet</li></ul>
         <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">TypeScript</span><span class="tech-tag">FCM</span></div>
-        <span class="project-note">Client project &middot; source confidential</span>
+        <a href="https://www.squadfixapp.com/" target="_blank" rel="noopener" class="feat-link">Visit site <span>&rarr;</span></a>
       </div>
     </article>
 
