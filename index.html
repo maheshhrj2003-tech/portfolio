@@ -317,6 +317,9 @@
   .link-row { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
   .play-btn { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; font-weight: 500; color: #fff; text-decoration: none; background: #0f0f16; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: .45rem .9rem; transition: border-color .2s, transform .2s; }
   .play-btn:hover { border-color: #22c55e; transform: translateY(-1px); }
+
+  .free-tag { display: inline-flex; align-items: center; font-size: .66rem; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; padding: .28rem .7rem; border-radius: 100px; color: #fbbf24; background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.4); }
+  .pcard-cover .free-tag { position: absolute; bottom: .8rem; left: .8rem; z-index: 3; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); }
   #contact { text-align: center; }
   .contact-inner { max-width: 600px; margin: 0 auto; }
   .contact-inner p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; }
@@ -556,9 +559,9 @@
   </div>
 
   <div class="projects-tabs fade-up">
-    <button class="tab-btn active" onclick="filterProjects('all', this)">All <em>27</em></button>
+    <button class="tab-btn active" onclick="filterProjects('all', this)">All <em>28</em></button>
     <button class="tab-btn" onclick="filterProjects('mobile', this)">Mobile <em>10</em></button>
-    <button class="tab-btn" onclick="filterProjects('web', this)">Web <em>16</em></button>
+    <button class="tab-btn" onclick="filterProjects('web', this)">Web <em>17</em></button>
     <button class="tab-btn" onclick="filterProjects('ai', this)">AI <em>1</em></button>
   </div>
 
@@ -602,7 +605,7 @@
     <article class="feat project-item rev" data-type="web">
       <div class="feat-visual" style="--c1:#06b6d4;--c2:#3b82f6"><div class="feat-glow"></div><div class="browser"><div class="br-bar"><i></i><i></i><i></i><span>kavuriestates.com</span></div><img class="br-shot" src="assets/shots/kavuri.webp" alt="KAVURI Estates website screenshot" loading="lazy"/></div><div class="chip chip1"><b>3</b><span>Cities covered</span></div><div class="chip chip2"><b>4</b><span>Listing categories</span></div></div>
       <div class="feat-info">
-        <div class="feat-top"><span class="feat-num">04</span><span class="status web"><i></i>Live website</span></div>
+        <div class="feat-top"><span class="feat-num">04</span><span class="status web"><i></i>Live website</span><span class="free-tag">Freelance</span></div>
         <h3 class="feat-name">KAVURI Estates</h3>
         <p class="feat-desc">Property discovery platform for Hyderabad, Vizag and Vijayawada: buy/rent/lease listings, Stay &amp; Book, venues, and a full admin panel for approvals and payments.</p>
         <ul class="feat-pts"><li>Admin approvals and rejections</li><li>Image management and payments</li><li>Partner accounts</li></ul>
@@ -752,7 +755,7 @@
     <article class="pcard project-item" data-type="web">
       <div class="pcard-cover has-shot" style="--c1:#f59e0b;--c2:#b45309">
         <img class="pcard-shot" src="assets/shots/aruna.webp" alt="Aruna Enterprises website preview" loading="lazy"/>
-        <span class="status web"><i></i>Live website</span>
+        <span class="status web"><i></i>Live website</span><span class="free-tag">Freelance</span>
         <span class="pcard-kind">&#127760; Web</span>
       </div>
       <div class="pcard-body">
@@ -872,7 +875,7 @@
     <article class="pcard project-item" data-type="web">
       <div class="pcard-cover has-shot" style="--c1:#84cc16;--c2:#4d7c0f">
         <img class="pcard-shot" src="assets/shots/hundredcrores.webp" alt="100 Crores Company website preview" loading="lazy"/>
-        <span class="status web"><i></i>Live website</span>
+        <span class="status web"><i></i>Live website</span><span class="free-tag">Freelance</span>
         <span class="pcard-kind">&#127760; Web</span>
       </div>
       <div class="pcard-body">
@@ -880,14 +883,29 @@
         <p class="pcard-desc">Business growth platform site with a bold, results-driven brand identity built to convert enterprise clients.</p>
         <div class="pcard-metric">&#9670; Conversion-focused</div>
         <div class="project-tech"><span class="tech-tag">React.js</span><span class="tech-tag">Node.js</span><span class="tech-tag">Business</span></div>
-        <div class="pcard-foot"><a href="https://100crorescompany.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+        <div class="pcard-foot"><a href="https://www.100crorescompany.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
+      </div>
+    </article>
+
+    <article class="pcard project-item" data-type="web">
+      <div class="pcard-cover has-shot" style="--c1:#eab308;--c2:#78350f">
+        <img class="pcard-shot" src="assets/shots/vna.webp" alt="VNA Constructions website preview" loading="lazy"/>
+        <span class="status web"><i></i>Live website</span><span class="free-tag">Freelance</span>
+        <span class="pcard-kind">&#127760; Web</span>
+      </div>
+      <div class="pcard-body">
+        <h3 class="pcard-name">VNA Constructions</h3>
+        <p class="pcard-desc">Corporate website for a Hyderabad construction company building homes, group housing and commercial projects since 2010, with services, process and project showcase sections.</p>
+        <div class="pcard-metric">&#9670; 16+ years · 35+ projects showcased</div>
+        <div class="project-tech"><span class="tech-tag">Corporate</span><span class="tech-tag">Responsive</span><span class="tech-tag">Construction</span></div>
+        <div class="pcard-foot"><a href="https://vnaconstructions.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
       </div>
     </article>
 
     <article class="pcard project-item" data-type="web">
       <div class="pcard-cover has-shot" style="--c1:#facc15;--c2:#ca8a04">
         <img class="pcard-shot" src="assets/shots/pencilpeel.webp" alt="Pencil Peel website preview" loading="lazy"/>
-        <span class="status web"><i></i>Live website</span>
+        <span class="status web"><i></i>Live website</span><span class="free-tag">Freelance</span>
         <span class="pcard-kind">&#127760; Web</span>
       </div>
       <div class="pcard-body">
