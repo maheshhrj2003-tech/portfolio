@@ -294,7 +294,7 @@
   .mp-screen u { height: 14px; border-radius: 6px; background: rgba(255,255,255,.32); }
   .mp-screen u:first-of-type { height: 34px; }
   .u-hi { color: #fff; font-weight: 700; font-size: .78rem; font-family: 'Syne', sans-serif; }
-  .u-ring { flex-shrink: 0; width: 104px; height: 104px; border-radius: 50%; margin: .2rem auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(0,0,0,.28) 56%, transparent 57%), conic-gradient(#fff 0 68%, rgba(255,255,255,.25) 0); color: #fff; }
+  .u-ring { width: 104px; height: 104px; border-radius: 50%; margin: .2rem auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(0,0,0,.28) 56%, transparent 57%), conic-gradient(#fff 0 68%, rgba(255,255,255,.25) 0); color: #fff; }
   .u-ring b { font-family: 'Syne', sans-serif; font-size: 1.05rem; line-height: 1; } .u-ring span { font-size: .55rem; opacity: .85; }
   .u-meal { display: flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.2); border-radius: 12px; padding: .45rem .5rem; color: #fff; }
   .u-meal i { font-style: normal; width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-size: .8rem; flex-shrink: 0; }
@@ -602,8 +602,8 @@
   <h3 class="more-title" id="moreTitle">More work</h3>
   <div class="projects-grid" id="projGrid">
     <article class="pcard project-item" data-type="mobile">
-      <div class="pcard-cover" style="--c1:#06b6d4;--c2:#6366f1">
-        <div class="mini-phone"><div class="mp-screen"><b>EM</b><u></u><u></u><u></u></div></div>
+      <div class="pcard-cover has-shot" style="--c1:#06b6d4;--c2:#6366f1">
+        <img class="pcard-shot" src="assets/shots/easymycash.webp" alt="EasyMyCash website preview" loading="lazy"/>
         <span class="status live"><i></i>Live on Google Play</span>
         <span class="pcard-kind">&#128241; Mobile</span>
       </div>
@@ -617,8 +617,8 @@
     </article>
 
     <article class="pcard project-item" data-type="mobile">
-      <div class="pcard-cover" style="--c1:#a855f7;--c2:#ec4899">
-        <div class="mini-phone"><div class="mp-screen"><b>MK</b><u></u><u></u><u></u></div></div>
+      <div class="pcard-cover has-shot" style="--c1:#a855f7;--c2:#ec4899">
+        <img class="pcard-shot" src="assets/shots/msrnammakadai.webp" alt="MSR Namma Kadai website preview" loading="lazy"/>
         <span class="status live"><i></i>Live on Google Play</span>
         <span class="pcard-kind">&#128241; Mobile</span>
       </div>
@@ -632,8 +632,8 @@
     </article>
 
     <article class="pcard project-item" data-type="mobile">
-      <div class="pcard-cover" style="--c1:#3b82f6;--c2:#1e40af">
-        <div class="mini-phone"><div class="mp-screen"><b>DX</b><u></u><u></u><u></u></div></div>
+      <div class="pcard-cover has-shot" style="--c1:#3b82f6;--c2:#1e40af">
+        <img class="pcard-shot" src="assets/shots/dxempire.webp" alt="DXEmpire website preview" loading="lazy"/>
         <span class="status live"><i></i>Live on Google Play</span>
         <span class="pcard-kind">&#128241; Mobile</span>
       </div>
@@ -647,8 +647,8 @@
     </article>
 
     <article class="pcard project-item" data-type="mobile">
-      <div class="pcard-cover" style="--c1:#ef4444;--c2:#7c3aed">
-        <div class="mini-phone"><div class="mp-screen"><b>AD</b><u></u><u></u><u></u></div></div>
+      <div class="pcard-cover has-shot" style="--c1:#ef4444;--c2:#7c3aed">
+        <img class="pcard-shot" src="assets/shots/adccpro.webp" alt="ADCC Pro website preview" loading="lazy"/>
         <span class="status live"><i></i>Live on Google Play</span>
         <span class="pcard-kind">&#128241; Mobile</span>
       </div>
@@ -657,7 +657,7 @@
         <p class="pcard-desc">Accessible cinema app delivering synced audio description and closed captions to blind, low-vision and deaf viewers.</p>
         <div class="pcard-metric">&#9670; Real-time audio sync</div>
         <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Expo</span><span class="tech-tag">Accessibility</span></div>
-        <div class="pcard-foot"><span class="project-note">Client project &middot; source confidential</span></div>
+        <div class="pcard-foot"><a href="https://adccpro.com/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
       </div>
     </article>
 
@@ -677,8 +677,8 @@
     </article>
 
     <article class="pcard project-item" data-type="mobile">
-      <div class="pcard-cover" style="--c1:#d946ef;--c2:#6366f1">
-        <div class="mini-phone"><div class="mp-screen"><b>NV</b><u></u><u></u><u></u></div></div>
+      <div class="pcard-cover has-shot" style="--c1:#d946ef;--c2:#6366f1">
+        <img class="pcard-shot" src="assets/shots/newvibes.webp" alt="NewVibes website preview" loading="lazy"/>
         <span class="status dev"><i></i>In deployment</span>
         <span class="pcard-kind">&#128241; Mobile</span>
       </div>
@@ -687,7 +687,7 @@
         <p class="pcard-desc">Friends and chat app with OTP login, discovery filters, real-time chat, voice calling, Play Billing and FCM.</p>
         <div class="pcard-metric">&#9670; 71 REST endpoints</div>
         <div class="project-tech"><span class="tech-tag">React Native</span><span class="tech-tag">Expo</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Laravel API</span></div>
-        <div class="pcard-foot"><span class="project-note">Client project &middot; source confidential</span></div>
+        <div class="pcard-foot"><a href="https://newvibes.vip/" target="_blank" rel="noopener" class="project-link">Visit site <span>&rarr;</span></a></div>
       </div>
     </article>
 
